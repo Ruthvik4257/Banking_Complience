@@ -1,0 +1,118 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  *,
+  *::before,
+  *::after {
+    border-radius: 0 !important;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-paper text-ink font-body antialiased;
+    background-image: radial-gradient(circle, #111111 0.5px, transparent 0.5px);
+    background-size: 4px 4px;
+    background-color: #f9f9f7;
+    min-height: 100vh;
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply font-headline;
+  }
+}
+
+@layer components {
+  .drop-cap::first-letter {
+    float: left;
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 4.5rem;
+    line-height: 0.8;
+    font-weight: 900;
+    padding-right: 0.5rem;
+    padding-top: 0.15rem;
+    color: #111111;
+  }
+
+  .editorial-input {
+    @apply w-full bg-transparent border-0 border-b-2 border-ink px-0 py-2 font-mono text-sm outline-none transition-colors duration-200 ease-out;
+  }
+
+  .editorial-input:focus {
+    @apply bg-focusField;
+  }
+
+  .panel-hover {
+    @apply transition-all duration-200 ease-out;
+  }
+
+  .panel-hover:hover {
+    @apply bg-ink text-paper;
+    box-shadow: 4px 4px 0px 0px #111111;
+    transform: translate(-2px, -2px);
+  }
+
+  .panel-hover:hover .editorial-input {
+    @apply border-paper text-paper;
+  }
+
+  .panel-hover:hover .editorial-input:focus {
+    background-color: #2a2a2a;
+  }
+
+  .panel-hover:hover label,
+  .panel-hover:hover span,
+  .panel-hover:hover p {
+    @apply text-paper;
+  }
+
+  .panel-hover:hover .result-box {
+    @apply border-paper text-paper bg-transparent;
+  }
+
+  .btn-execute {
+    @apply border border-ink bg-paper px-6 py-3 font-mono text-xs uppercase tracking-widest transition-all duration-200 ease-out;
+  }
+
+  .btn-execute:hover {
+    @apply bg-ink text-paper;
+    box-shadow: 4px 4px 0px 0px #111111;
+  }
+
+  .btn-execute:disabled {
+    @apply cursor-not-allowed opacity-50;
+    box-shadow: none;
+  }
+
+  .result-box {
+    @apply border border-ink bg-paper px-4 py-3 font-mono text-sm min-h-[2.75rem] flex items-center;
+  }
+
+  .engine-badge-local {
+    @apply inline-block border border-ink bg-paper px-3 py-1 font-mono text-xs uppercase tracking-wide;
+  }
+
+  .engine-badge-live {
+    @apply inline-block border border-editorial bg-paper px-3 py-1 font-mono text-xs uppercase tracking-wide text-editorial;
+  }
+
+  .audit-warning {
+    @apply border border-editorial bg-paper px-4 py-2 font-mono text-xs text-editorial uppercase tracking-wide;
+  }
+
+  .grid-cell {
+    @apply border border-ink p-4;
+  }
+
+  .link-hover:hover {
+    text-decoration: underline;
+    text-decoration-color: #cc0000;
+    text-underline-offset: 3px;
+  }
+}
